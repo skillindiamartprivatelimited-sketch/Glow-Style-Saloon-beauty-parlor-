@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow Style Saloon & Beauty Parlour</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff8f3;color:#222;padding-bottom:70px}
+header{background:#111;color:#f5c86b;padding:12px;text-align:center;position:sticky;top:0;z-index:9}
+.page{display:none}.page.on{display:block}
+.hero{background:linear-gradient(#000a,#000a),url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000) center/cover;color:#fff;text-align:center;padding:60px 15px}
+.hero h1{font-size:34px}.hero span{color:#f5c86b}
+.btn{background:#f5c86b;color:#111;padding:12px 22px;border:0;border-radius:30px;font-weight:bold;display:inline-block;margin:7px;text-decoration:none;cursor:pointer}
+.green{background:#25d366;color:#fff}
+section{padding:22px 12px;max-width:1000px;margin:auto}
+h2{text-align:center;margin-bottom:14px;font-size:22px}
+.tabs{text-align:center}.tabs button{padding:8px 15px;border-radius:20px;border:1px solid #ddd;background:#fff;margin:3px}
+.tabs .on{background:#111;color:#f5c86b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #0002;font-size:12px}
+.card img{width:100%;height:70px;object-fit:cover}
+.card div{padding:7px}.price{color:#b8860b;font-weight:bold;font-size:14px}
+.old{text-decoration:line-through;color:#999;font-size:11px}
+.card button{width:100%;padding:7px 2px;background:#111;color:#fff;border:0;border-radius:8px;margin-top:6px;font-size:12px}
+.offer{background:#111;color:#f5c86b;text-align:center;padding:28px 15px;border-radius:16px;margin:10px 0}
+.offer h1{font-size:42px;color:#fff}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+.stars{font-size:34px;text-align:center;cursor:pointer;color:#ccc}
+.stars .on{color:#ffb400}
+iframe{width:100%;height:280px;border:0;border-radius:14px}
+.review{background:#fff;padding:14px;border-radius:14px;margin:10px 0;box-shadow:0 3px 10px #0001}
+nav{position:fixed;left:0;right:0;bottom:0;background:#111;display:flex;z-index:10}
+nav button{flex:1;background:none;border:0;color:#fff;padding:10px 2px;font-size:12px}
+nav button.on{color:#f5c86b;font-weight:bold}
+.wa{position:fixed;right:14px;bottom:78px;background:#25d366;color:#fff;padding:13px 16px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0004}
+footer{background:#111;color:#fff;text-align:center;padding:18px}
+</style></head><body>
+
+<header><h2>✂️ Glow Style</h2><small>SALOON & BEAUTY PARLOUR</small></header>
+
+<!-- PAGE 1 HOME -->
+<div class="page on" id="p1">
+<div class="hero">
+<p>⭐ 4.9 Rating | 2400+ Khush Customer</p>
+<h1>Look Beautiful,<br><span>Feel Confident</span></h1>
+<p>Ladko aur Ladkiyo dono ke liye best service<br>Main Market, Amethi</p>
+<button class="btn" onclick="go(4)">📅 Abhi Appointment Book Karo</button><br>
+<button class="btn" onclick="go(2)">Price Dekho</button>
+<a class="btn green" href="https://wa.me/919335674911?text=Namaste,%20mujhe%20appointment%20book%20karna%20hai">💬 WhatsApp Karo</a>
+</div>
+<section><div class="offer"><h2>🎉 Pehli Baar Par 30% OFF</h2><p>Offer sirf kuch din ke liye hai</p>
+<button class="btn" onclick="go(3)">Offer Dekho</button></div></section>
+<section><h2>Log Kya Bolte Hain ⭐</h2>
+<div class="review">⭐⭐⭐⭐⭐<br><b>Rahul Kumar</b><br>Haircut bahut badhiya hua, price bhi kam hai.</div>
+<div class="review">⭐⭐⭐⭐⭐<br><b>Priya Singh</b><br>Bridal makeup ekdum best, sabne tareef ki.</div>
+<div class="review">⭐⭐⭐⭐⭐<br><b>Aman Gupta</b><br>Beard trim saaf suthra, staff ka behaviour achha hai.</div>
+</section></div>
+
+<!-- PAGE 2 SERVICE -->
+<div class="page" id="p2"><section>
+<h2>Services, Price aur Time</h2>
+<div class="tabs">
+<button class="on" onclick="show('all',this)">Sab</button>
+<button onclick="show('men',this)">👨 Saloon</button>
+<button onclick="show('women',this)">👩 Parlour</button>
+</div><br><div class="grid" id="list"></div>
+</section></div>
+
+<!-- PAGE 3 OFFER -->
+<div class="page" id="p3"><section>
+<h2>🎉 Aaj Ke Offer</h2>
+<div class="offer"><p>Pehli Baar Aane Par</p><h1>30% OFF</h1><p>Har service par</p></div>
+<div class="offer"><p>Haircut + Beard Combo</p><h1>₹249</h1><p><s>₹298</s> ki jagah sirf ₹249</p></div>
+<div class="offer"><p>Gold Facial + Hair Spa</p><h1>₹1,299</h1><p><s>₹1,698</s> ki jagah sirf ₹1,299</p></div>
+<div class="offer"><p>Bridal Makeup Booking Par</p><h1>Mehndi FREE</h1><p>₹499 wali mehndi bilkul free</p></div>
+<button class="btn" style="width:100%" onclick="go(4)">📅 Offer Ke Saath Booking Karo</button>
+</section></div>
+
+<!-- PAGE 4 BOOKING + RATING -->
+<div class="page" id="p4"><section>
+<h2>📅 Appointment Book Karo</h2>
+<input id="name" placeholder="Aapka Naam">
+<input id="phone" placeholder="Mobile Number">
+<select id="ser">
+<option>Haircut + Styling - ₹199</option><option>Beard Trim - ₹99</option>
+<option>Hair Colour - ₹499</option><option>Gold Facial - ₹999</option>
+<option>Bridal Makeup HD - ₹9999</option><option>Mehndi Design - ₹499</option>
+<option>Hair Spa + Cutting - ₹699</option><option>Manicure + Pedicure - ₹699</option>
+</select>
+<input type="date" id="date"><input type="time" id="time">
+<button class="btn green" style="width:100%" onclick="book()">💬 WhatsApp Par Booking Bhejo</button>
+<p style="text-align:center">Booking free hai, paisa dukaan par dena hai</p>
+<br><h2>⭐ Rating Do</h2>
+<div class="stars" id="stars">★★★★★</div>
+<textarea id="review" placeholder="Apna review likho, service kaisi lagi?"></textarea>
+<button class="btn" style="width:100%" onclick="rate()">Rating Bhejo</button>
+<p id="msg" style="text-align:center"></p>
+</section></div>
+
+<!-- PAGE 5 MAP -->
+<div class="page" id="p5"><section>
+<h2>📍 Dukaan Ka Address / Map</h2>
+<p style="text-align:center">Glow Style Saloon & Beauty Parlour<br>Main Market, Amethi, Uttar Pradesh<br>
+🕙 Subah 10 baje - Raat 9 baje, Har Din Khula<br>📞 9335674911</p><br>
+<iframe src="https://www.google.com/maps?q=Amethi,Uttar+Pradesh&output=embed"></iframe><br><br>
+<a class="btn" style="display:block;text-align:center" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Amethi,Uttar+Pradesh">🧭 Map Me Rasta Dekho - Dukaan Tak Pahuncho</a>
+<a class="btn green" style="display:block;text-align:center" href="tel:9335674911">📞 Abhi Call Karo</a>
+</section>
+<footer>📞 Call / WhatsApp: 9335674911<br>Glow Style Saloon & Beauty Parlour</footer></div>
+
+<a class="wa" target="_blank" href="https://wa.me/919335674911?text=Namaste,%20mujhe%20appointment%20book%20karna%20hai">💬 WhatsApp</a>
+
+<nav>
+<button class="on" onclick="go(1,this)">🏠<br>Home</button>
+<button onclick="go(2,this)">✂️<br>Service</button>
+<button onclick="go(3,this)">🎉<br>Offer</button>
+<button onclick="go(4,this)">📅<br>Booking</button>
+<button onclick="go(5,this)">📍<br>Map</button>
+</nav>
+
+<script>
+let S=[
+["men","Haircut + Styling",199,299,"30 min","https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"],
+["men","Beard Trim",99,149,"15 min","https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600"],
+["men","Hair Colour",499,799,"45 min","https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600"],
+["women","Gold Facial",999,1499,"60 min","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600"],
+["women","Bridal Makeup HD",9999,14999,"3 ghante","https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600"],
+["women","Mehndi Design",499,799,"45 min","https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600"],
+["women","Hair Spa + Cutting",699,999,"60 min","https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600"],
+["women","Manicure + Pedicure",699,999,"50 min","https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"]];
+function go(n,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+document.getElementById('p'+n).classList.add('on');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+if(b)b.classList.add('on');else document.querySelectorAll('nav button')[n-1].classList.add('on');
+scrollTo(0,0)}
+function show(t,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+list.innerHTML=S.filter(x=>t=='all'||x[0]==t).map(x=>`<div class="card"><img src="${x[5]}"><div><b>${x[1]}</b><br>⭐ 4.9<br><span class="old">₹${x[3]}</span> <span class="price">₹${x[2]}</span><br>⏰ ${x[4]}<button onclick="ser.value='${x[1]} - ₹${x[2]}';go(4)">Book Karo</button></div></div>`).join('')}
+show('all',document.querySelector('.tabs button'));
+function book(){if(!name.value||!phone.value){alert('Naam aur Mobile Number likho');return}
+let t=`Appointment Booking%0A Naam: ${name.value}%0A Mobile: ${phone.value}%0A Service: ${ser.value}%0A Date: ${date.value} Time: ${time.value}`;
+open('https://wa.me/919335674911?text='+t)}
+let r=5;stars.onclick=e=>{r=Math.ceil(e.offsetX/stars.offsetWidth*5);
+stars.innerHTML='★★★★★'.split('').map((s,i)=>`<span class="${i<r?'on':''}">★</span>`).join('')};
+function rate(){msg.innerText='Dhanyavaad! Aapne '+r+' star rating di ⭐';
+open('https://wa.me/919335674911?text=Rating: '+r+' Star, Review: '+review.value)}
+</script></body></html>
